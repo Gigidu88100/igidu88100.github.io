@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>La cave à gigi — gérez votre cave à vin</title>
+<meta name="description" content="Plan 2D de la cave, accords mets et vins, rappels et partage en famille. Application pour iPhone.">
+<meta property="og:title" content="La cave à gigi">
+<meta property="og:description" content="Votre cave, millésime après millésime.">
+<meta name="theme-color" content="#7B1E3A">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;1,500&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css">
+<style>
+:root{--bd:#7B1E3A;--bd2:#6B1730;--cr:#faf8f5;--tx:#2a1a1f;--mu:#5a4a4f;--li:#eadfd8}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--cr);color:var(--tx);font-family:'DM Sans',sans-serif;line-height:1.6}
+h1,h2,h3{font-family:'Playfair Display',Georgia,serif;font-weight:500;color:var(--bd2);margin:0}
+a{color:var(--bd)}
+.w{max-width:980px;margin:0 auto;padding:0 24px}
+.btn{display:inline-block;background:var(--bd);color:#fff;padding:13px 28px;border-radius:999px;text-decoration:none;font-size:15px}
+.btn:hover{background:var(--bd2)}
+.lnk{display:inline-block;margin-left:14px;padding:13px 4px;text-decoration:none;border-bottom:1px solid var(--bd);font-size:15px}
+header{border-bottom:1px solid var(--li)}
+header .w{display:flex;justify-content:space-between;align-items:center;height:64px}
+.logo{display:flex;align-items:center;gap:10px;font-family:'Playfair Display',serif;font-size:20px;color:var(--bd2)}
+header a.c{font-size:14px;text-decoration:none}
+.hero{text-align:center;padding:64px 0 36px}
+.hero h1{font-size:clamp(32px,6vw,52px);line-height:1.12;margin:0 0 16px}
+.hero h1 i{color:var(--bd)}
+.hero p{max-width:520px;margin:0 auto 28px;color:var(--mu);font-size:18px}
+.ph{position:relative;overflow:hidden;border-radius:14px;background:#e9d9d3}
+.ph img{display:block;width:100%;height:100%;object-fit:cover}
+.hero .ph{height:clamp(220px,42vw,420px);margin-top:44px}
+.sec{padding:60px 0;border-top:1px solid var(--li)}
+.sec h2{font-size:clamp(26px,4vw,34px);text-align:center;margin-bottom:34px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:30px}
+.f i{font-size:26px;color:var(--bd)}
+.f h3{font-size:19px;margin:8px 0 4px}
+.f p{margin:0;font-size:15px;color:var(--mu)}
+.gal{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.gal .ph{aspect-ratio:3/4}
+.rack{display:grid;grid-template-columns:repeat(8,1fr);gap:8px;max-width:360px;margin:0 auto;padding:18px;background:#f1e8e1;border-radius:14px}
+.rack b{aspect-ratio:1;border-radius:50%;background:var(--bd)}
+.rack b.w2{background:#d9b86c}.rack b.r{background:#c98a9a}.rack b.e{background:transparent;border:1.5px dashed #c9b6ab}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:24px;text-align:center}
+.steps b{font-family:'Playfair Display',serif;font-size:40px;font-weight:500;color:var(--bd);display:block}
+.steps span{color:var(--mu)}
+.cta{background:var(--bd2);color:var(--cr);text-align:center;padding:64px 24px}
+.cta h2{color:var(--cr);font-size:clamp(26px,4vw,34px);margin-bottom:12px}
+.cta p{max-width:460px;margin:0 auto 26px;opacity:.9}
+.cta .btn{background:var(--cr);color:var(--bd2)}
+footer{padding:24px;text-align:center;font-size:13px;color:#7a6a6f}
+@media(max-width:560px){.gal{grid-template-columns:1fr 1fr}.gal .ph:last-child{display:none}.lnk{display:block;margin:6px 0 0}}
+</style>
+</head>
+<body>
+
+<header><div class="w">
+<span class="logo"><svg width="30" height="30" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#6B1730"/><path d="M32 8c0 5-2 8-6 10" stroke="#9bb872" stroke-width="3" fill="none" stroke-linecap="round"/><ellipse cx="38" cy="14" rx="7" ry="3.5" fill="#9bb872" transform="rotate(-20 38 14)"/><g fill="#f3d9e0"><circle cx="22" cy="26" r="6"/><circle cx="34" cy="26" r="6"/><circle cx="46" cy="26" r="6"/><circle cx="28" cy="37" r="6"/><circle cx="40" cy="37" r="6"/><circle cx="34" cy="48" r="6"/></g></svg>La cave à gigi</span>
+<a class="c" href="https://gigidu88100.github.io/cave-a-gigi/">Se connecter</a>
+</div></header>
+
+<main>
+<section class="hero"><div class="w">
+<h1>Votre cave, <i>millésime après millésime</i></h1>
+<p>Rangez, retrouvez et partagez vos bouteilles. L'application vous suggère le bon vin pour chaque plat et vous prévient quand il est temps de le goûter.</p>
+<a class="btn" href="https://gigidu88100.github.io/cave-a-gigi/">Ouvrir l'application</a><a class="lnk" href="#fonctions">Découvrir</a>
+<div class="ph"><img src="photos/hero.jpg" alt="Bouteilles de vin couchées dans une cave" onerror="this.remove()"></div>
+</div></section>
+
+<section class="sec" id="fonctions"><div class="w">
+<h2>Pensée pour les vraies caves</h2>
+<div class="grid">
+<div class="f"><i class="ti ti-layout-grid" aria-hidden="true"></i><h3>Plan en 2D</h3><p>Dessinez vos étagères, même irrégulières, et placez chaque bouteille d'un geste.</p></div>
+<div class="f"><i class="ti ti-glass" aria-hidden="true"></i><h3>Accords mets et vins</h3><p>Indiquez votre plat : la bouteille la plus adaptée remonte en premier.</p></div>
+<div class="f"><i class="ti ti-bell" aria-hidden="true"></i><h3>Rappels</h3><p>Un rappel un an après l'entrée en cave, pour ne plus oublier une bouteille.</p></div>
+<div class="f"><i class="ti ti-chart-line" aria-hidden="true"></i><h3>Suivi et pilotage</h3><p>Valeur, répartition, apogée : une vue claire sur votre stock.</p></div>
+<div class="f"><i class="ti ti-users" aria-hidden="true"></i><h3>Cave partagée</h3><p>Invitez votre famille : tout le monde voit la même cave, en temps réel.</p></div>
+<div class="f"><i class="ti ti-device-mobile" aria-hidden="true"></i><h3>Sur iPhone</h3><p>Ajoutez-la à l'écran d'accueil et utilisez-la comme une application.</p></div>
+</div>
+</div></section>
+
+<section class="sec"><div class="w">
+<h2>Un coup d'œil sur la cave</h2>
+<div class="gal">
+<div class="ph"><img src="photos/cave.jpg" alt="Casier à bouteilles" loading="lazy" onerror="this.remove()"></div>
+<div class="ph"><img src="photos/verre.jpg" alt="Verre de vin rouge" loading="lazy" onerror="this.remove()"></div>
+<div class="ph"><img src="photos/bouteilles.jpg" alt="Bouteilles de vin" loading="lazy" onerror="this.remove()"></div>
+</div>
+</div></section>
+
+<section class="sec"><div class="w">
+<h2>Votre cave, en un plan</h2>
+<div class="rack" role="img" aria-label="Aperçu d'une étagère avec bouteilles rouges, blanches et rosées">
+<b></b><b></b><b class="w2"></b><b></b><b class="r"></b><b></b><b></b><b class="e"></b>
+<b class="w2"></b><b></b><b></b><b class="w2"></b><b></b><b class="r"></b><b class="e"></b><b class="e"></b>
+<b></b><b class="r"></b><b></b><b></b><b class="w2"></b><b></b><b></b><b></b>
+</div>
+</div></section>
+
+<section class="sec"><div class="w">
+<h2>En trois gestes</h2>
+<div class="steps">
+<div><b>1</b><span>Construisez vos étagères</span></div>
+<div><b>2</b><span>Ajoutez vos bouteilles</span></div>
+<div><b>3</b><span>Laissez-vous guider</span></div>
+</div>
+</div></section>
+
+<section class="cta">
+<h2>Un accès privé, réservé à la famille</h2>
+<p>Vos données sont protégées par une connexion personnelle. Seuls les membres invités accèdent à la cave.</p>
+<a class="btn" href="https://gigidu88100.github.io/cave-a-gigi/">Accéder à ma cave</a>
+</section>
+</main>
+
+<footer>L'abus d'alcool est dangereux pour la santé. À consommer avec modération.<br>© La cave à gigi</footer>
+</body>
+</html>
