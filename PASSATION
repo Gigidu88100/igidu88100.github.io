@@ -1,0 +1,85 @@
+# PASSATION — La cave à gigi (au 28/12/2026)
+
+## 1. Contexte
+- Application web mobile (PWA iPhone) de gestion de cave à vin, usage familial (3 comptes).
+- Nom : « La cave à gigi », logo raisin, charte bordeaux #7B1E3A / #6B1730, fond #faf8f5.
+- Polices : Playfair Display (titres), DM Sans (texte). Mention légale en pied : « L'abus d'alcool est dangereux pour la santé. À consommer avec modération. »
+- Statut : en production, synchronisation Supabase validée par l'utilisateur. Vitrine publique en ligne.
+- Préférences utilisateur : réponses courtes et précises, français, pas de complaisance (challenger), sources vérifiées, outils livrés en HTML commentable.
+
+## 2. Adresses
+| Élément | Valeur |
+|---|---|
+| App | https://gigidu88100.github.io/cave-a-gigi/ |
+| Vitrine | https://gigidu88100.github.io/ |
+| Dépôt app | github.com/gigidu88100/cave-a-gigi (branche main, racine) |
+| Dépôt vitrine | github.com/gigidu88100/gigidu88100.github.io |
+| Supabase URL | https://thjpwzdaqmvgdczpvilk.supabase.co |
+| Clé publique (publishable) | sb_publishable_JM4vIHpFanfuv7agnX05dQ_oztx5M1u (publique par conception) |
+
+## 3. Fichiers du dépôt app
+- `index.html` : coquille, écran de connexion (#gate), statut sync (#sy), conteneur compte (#acct)
+- `app.css` : styles
+- `app.js` : application complète (globales utilisées par sync.js : S, U, render, migR, freshS)
+- `sync.js` : Supabase (auth, push/pull, fusion, realtime, panneau « Famille et partage »)
+- `sw.js` : service worker gigi-v7 (network-first, ignore *.supabase.co). Incrémenter la version à chaque déploiement.
+- `manifest.webmanifest`, `icon.svg`, `README`
+- Pour reprendre : dans la nouvelle session, faire lire les fichiers via leurs URL raw.githubusercontent.com/gigidu88100/cave-a-gigi/main/<fichier>.
+
+## 4. Modèle de données (localStorage `cave_v4`)
+S = { v, racks:[{nom, cells:["r,c",...]}], bottles:[{id, nom, dom, app, type, mill, cepage, prix, g0, g1, entree, s:[rack,row,col], rappelFait, snooze, note}], hist, wish, id, onb, lastExp }
+- Cellules éparses = étagères irrégulières. « + » en bout de ligne ou sous une colonne ajoute une cellule, « × » retire une cellule vide. Maximum 16×16.
+- Autres clés : `cave_ph` (photos, local uniquement), `cave_snaps` (3 sauvegardes quotidiennes), `gigi_base` (base de fusion sync).
+
+## 5. Fonctions en place
+- Plan 2D, mode édition « Plan » (assistant : nombre d'étagères et de bouteilles par étagère), vue liste, recherche et filtres.
+- Fiche bouteille, notes de dégustation (étoiles), annulation, photos locales.
+- Statut de maturité st() : attendre / ouvrir / apogée / vite / passé.
+- Accords plat → bouteille : base de 47 appellations, repli générique par couleur, score (tags, maturité, corps du vin vs intensité du plat, occasion).
+- Rappels : 1 an après l'entrée en stock, report de 3 mois, export .ics (alarme 9h). Pas de notification push.
+- Suivi : graphiques et statistiques, liste d'envies, import/export CSV et JSON.
+- PWA installable.
+
+## 6. Backend Supabase
+- Tables : profiles, caves (data jsonb, rev int, updated_by), cave_members (rôle owner/member), cave_invites.
+- Trigger on_auth_user_created → handle_new_user.
+- Fonctions : is_member, is_owner, create_cave, invite, accept_invites, remove_member, push_cave (SECURITY DEFINER, verrou optimiste sur rev).
+- RLS en lecture pour les membres ; écritures uniquement via RPC.
+- Realtime activé sur `caves`.
+- Point d'attention : les nouvelles tables n'ont pas de GRANT SELECT par défaut pour `authenticated`. Après toute nouvelle table : `grant select on public.<table> to authenticated;`.
+- Sync : fusion à 3 voies côté client (base / local / distant), envoi différé 1,5 s, jusqu'à 3 reprises sur conflit, relevé toutes les 60 s et au retour au premier plan.
+
+## 7. Comptes
+- Propriétaire : victorgirard88@gmail.com
+- Membres : arthurgirard88@orange.fr, philnath.girard@wanadoo.fr
+- Mot de passe commun initial : à considérer comme compromis (il a été écrit dans un chat). Chacun doit en choisir un personnel d'au moins 12 caractères.
+- Règle : le propriétaire se connecte en premier et invite les autres via « Famille et partage ». Un membre qui se connecte avant l'invitation crée sa propre cave vide.
+- Ne jamais transmettre en chat le mot de passe de la base ni la clé `service_role`.
+
+## 8. Limites connues
+- Non testée sur iPhone réel par moi, validée en usage par l'utilisateur.
+- Fusion de sync de type « 3-way », pas un CRDT : cas limite possible en édition simultanée du même champ.
+- Photos non synchronisées (locales à l'appareil).
+- Pas de notification push (limite web iOS sans serveur).
+- Polices Google : repli Georgia hors ligne.
+- Projet Supabase gratuit : peut être mis en pause après inactivité (à vérifier dans le tableau de bord).
+- apple-touch-icon généré dynamiquement ; si absent sur iPhone, ajouter un PNG 180×180.
+
+## 9. À faire (vérifications)
+- Supabase > Authentication > URL Configuration : Site URL = https://gigidu88100.github.io/cave-a-gigi/ et Redirect URL = .../cave-a-gigi/** (confirmation non reçue).
+- Chaque membre change son mot de passe.
+- Export JSON régulier (sauvegarde).
+
+## 10. Pistes d'amélioration (par priorité)
+1. Sauvegarde automatique serveur (export planifié) et suivi de la pause Supabase.
+2. Synchronisation des photos (Supabase Storage).
+3. Notifications push des rappels (service worker + Edge Function planifiée).
+4. Plusieurs caves par compte.
+5. Domaine personnalisé.
+6. Enrichissement de la base d'appellations et des accords.
+7. Scan d'étiquette : non faisable en web iOS, à étudier via une app native.
+
+## 11. Méthode de travail pour la suite
+- Toujours livrer les fichiers complets (pas de diffs) pour un collage direct dans GitHub.
+- Après chaque modification : incrémenter `sw.js` (gigi-vN), commit, attendre ~1 min, rafraîchir l'app.
+- Vérifier le déploiement par lecture des fichiers publiés.
